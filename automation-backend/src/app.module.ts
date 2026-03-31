@@ -7,7 +7,11 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { configService } from './common/config/config.database';
 import { DeviceTypesModule } from './modules/device_types/device_types.module';
 import { RulesModule } from './modules/rules/rules.module';
-
+import { SeedModule } from './modules/seed/seed.module';
+import { MqttClientModule } from './modules/mqtt-client/mqtt-client.module';
+import { ConfigModule } from '@nestjs/config';
+import { MqttReceiverModule } from './modules/mqtt-receiver/mqtt-receiver.module';
+import { MqttLogicModule } from './modules/mqtt-logic/mqtt-logic.module';
 @Module({
   imports: [
     DevicesModule,
@@ -15,6 +19,11 @@ import { RulesModule } from './modules/rules/rules.module';
     TypeOrmModule.forRoot(configService.getTypeOrmConfig()),
     DeviceTypesModule,
     RulesModule,
+    SeedModule,
+    MqttClientModule,
+    ConfigModule.forRoot(),
+    MqttReceiverModule,
+    MqttLogicModule,
   ],
   controllers: [AppController],
   providers: [AppService],

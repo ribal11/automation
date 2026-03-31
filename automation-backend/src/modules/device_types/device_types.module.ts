@@ -8,5 +8,6 @@ import { DeviceType } from './entities/device_types..entity';
   imports: [TypeOrmModule.forFeature([DeviceType])],
   controllers: [DeviceTypesController],
   providers: [DeviceTypesService],
+  exports: [DeviceTypesService],
 })
 export class DeviceTypesModule {}
