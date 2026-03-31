@@ -1,14 +1,6 @@
 import { DeviceType } from '@/modules/device_types/entities/device_types..entity';
 import { Room } from '@modules/rooms/entities/room.entity';
-import {
-  Column,
-  Entity,
-  Generated,
-  JoinColumn,
-  ManyToOne,
-  OneToMany,
-  PrimaryGeneratedColumn,
-} from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { Rule } from '@/modules/rules/entities/rule.entity';
 
 @Entity('devices')
@@ -16,13 +8,16 @@ export class Device {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Generated('increment')
+  @Column({ type: 'integer' })
   topic_id: number;
+
+  @Column('varchar')
+  topic_name: string;
 
   @Column({ type: 'nvarchar' })
   name: string;
 
-  @Column({ type: 'nvarchar', default: 'off' })
+  @Column({ type: 'nvarchar', default: 'on' })
   status: string;
 
   @Column({ type: 'boolean', default: true })
@@ -52,5 +47,5 @@ export class Device {
   device_type: DeviceType;
 
   @OneToMany(() => Rule, (rule) => rule.device, { cascade: true })
-  rules: Rule[];
+  rules?: Rule[];
 }

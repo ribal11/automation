@@ -1,12 +1,9 @@
 import { Transform } from 'class-transformer';
-import { IsBoolean, IsString, IsUUID } from 'class-validator';
+import { IsString, IsUUID } from 'class-validator';
 
-export class RuleDto {
+export class UpdateRuleDto {
   @IsUUID()
   id: string;
-
-  @IsBoolean()
-  status?: boolean;
 
   @IsString()
   @Transform(({ value }) => {

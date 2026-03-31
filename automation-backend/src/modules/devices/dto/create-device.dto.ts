@@ -1,5 +1,5 @@
 import { IsArray, IsOptional, IsString, ValidateNested } from 'class-validator';
-import { RuleDto } from './rule.dto';
+import { CreateRuleDto } from './create-rule.dto';
 import { Type } from 'class-transformer';
 
 export class CreateDeviceDto {
@@ -15,9 +15,13 @@ export class CreateDeviceDto {
   @IsString()
   device_type_id: string;
 
+  @IsOptional()
+  @IsString()
+  topic_name: string;
+
   @IsArray()
   @IsOptional()
   @ValidateNested({ each: true })
-  @Type(() => RuleDto)
-  appointments_services: RuleDto[];
+  @Type(() => CreateRuleDto)
+  rules: CreateRuleDto[];
 }

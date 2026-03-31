@@ -1,6 +1,6 @@
-import { Body, Controller, Get, Param, Patch } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post } from '@nestjs/common';
 import { DevicesService } from './devices.service';
-import { RuleDto } from './dto/rule.dto';
+import { CreateRuleDto } from './dto/create-rule.dto';
 
 @Controller('devices')
 export class DevicesController {
@@ -12,7 +12,21 @@ export class DevicesController {
   }
 
   @Patch(':id')
-  updateDeviceRules(@Body() body: RuleDto[], @Param('id') device_id: string) {
+  updateDeviceRules(@Body() body: CreateRuleDto[], @Param('id') device_id: string) {
     return this.updateDeviceRules(body, device_id);
+  }
+
+  @Patch('status/:id')
+  updateDeviceStatus(
+    @Param('id') deviceId: string,
+    @Body() body: { status: 'On' | 'Off' | 'auto' },
+  ) {
+    console.log('Updating device status:', { deviceId, status: body.status });
+    return this.devicesService.setDeviceStatus(deviceId, body.status);
+  }
+
+  @Post()
+  testMqttMessage(@Body() body: { topic: string; message: string }) {
+    return this.devicesService.MqttMessage(body.topic, body.message);
   }
 }

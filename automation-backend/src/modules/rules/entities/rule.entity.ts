@@ -1,5 +1,5 @@
 import { Device } from '@/modules/devices/entities/devices.entity';
-import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, Relation } from 'typeorm';
 
 @Entity('rules')
 export class Rule {
@@ -19,15 +19,18 @@ export class Rule {
   topic: string;
 
   @Column({ type: 'varchar', length: 3 })
-  onTrue: 'on' | 'off';
+  onTrue: 'On' | 'Off';
 
   @Column({ type: 'varchar', length: 3 })
-  onFalse: 'on' | 'off';
+  onFalse: 'On' | 'Off';
 
-  @Column({ type: 'uuid' })
+  @Column({ type: 'uuid', nullable: false })
   device_id: string;
 
-  @ManyToOne(() => Device)
+  @ManyToOne(() => Device, (device) => device.rules, {
+    onDelete: 'CASCADE',
+    orphanedRowAction: 'delete',
+  })
   @JoinColumn({ name: 'device_id' })
-  device: Device;
+  device: Relation<Device>;
 }
